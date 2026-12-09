@@ -173,6 +173,7 @@ button{font-family:inherit}
 .steps h3{font-size:clamp(24px,2.3vw,30px);margin:8px 0 8px}
 .steps p{margin:0;font-size:16px;opacity:.88}
 .steps q{font-style:italic}
+.steps .kind{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin:-4px 0 6px}
 @media(max-width:980px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li+li{padding:18px 0 18px 18px;border-top:0;border-left:6px solid var(--c)}.steps li+li{margin-top:12px}}
 </style>
 <section class="band becoming" aria-labelledby="becoming-h">
@@ -183,7 +184,7 @@ button{font-family:inherit}
       <li style="--c:var(--p)"><div class="yr">2021</div><h3>The book and the newsletter</h3><p>A modern fable about giving a better answer to <q>So, what do you do?</q> than a job title. The newsletter started the same year.</p></li>
       <li style="--c:var(--a)"><div class="yr">2021</div><h3>StreamAlive</h3><p>The book sent Lux to 56 livestreams to learn how to publish it. StreamAlive came from watching every one of them ignore the chat.</p></li>
       <li style="--c:var(--t)"><div class="yr">2026</div><h3>StoryMining</h3><p>The game as a map of your life: the places you lived, the names you answered to. A way to find the stories only you can tell.</p></li>
-      <li style="--c:var(--n)"><div class="yr">Coming 2027</div><h3>Roomwork</h3><p>A tech CEO raps whatever you throw at him. His board has not approved this.</p></li>
+      <li style="--c:var(--n)"><div class="yr">Coming 2027</div><h3>Roomwork</h3><p class="kind">Comedy</p><p>A tech CEO raps whatever you throw at him. His board has not approved this.</p></li>
     </ol>
   </div>
 </section>
@@ -230,7 +231,7 @@ a.card:hover .go span{transform:translateX(4px)}
       </a>
       <div class="card soon" id="roomwork" style="--c:var(--ba)">
         <span class="big" aria-hidden="true">R</span>
-        <span class="tag">Coming 2027</span>
+        <span class="tag">Comedy · Coming 2027</span>
         <h3>Roomwork</h3>
         <p>A tech CEO raps whatever you throw at him. His board has not approved this.</p>
         <span class="go">First dates and open mics go to the newsletter</span>
