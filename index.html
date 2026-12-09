@@ -241,71 +241,73 @@ a.card:hover .go span{transform:translateX(4px)}
         <p>Lux's company. Polls, quizzes, word clouds and maps for live sessions on Zoom, Teams, YouTube and more, so the audience gets to play along.</p>
         <span class="go">See StreamAlive <span aria-hidden="true">&rarr;</span></span>
       </a>
-      <a class="card wide" href="#join" style="--c:var(--ink);--fg:var(--bg)">
-        <h3>The newsletter</h3>
-        <p>Where all of it shows up first: new stories, new tools, and the first word on every workshop and show. Free.</p>
-        <span class="go">Subscribe <span aria-hidden="true">&rarr;</span></span>
-      </a>
     </div>
   </div>
 </section>
 
 <style>
-.obit{background:var(--ink);color:var(--bg)}
-.obit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
-.obit h2{font-size:clamp(34px,4.6vw,58px)}
-.obit p{margin:0 0 14px;font-size:18px;opacity:.9;max-width:32em}
-.obit a.more{color:var(--n);font-weight:700}
-@media(max-width:760px){.obit .wrap{grid-template-columns:minmax(0,1fr)}}
+.about .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .photo{width:100%;height:auto;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:36px;transform:rotate(-3deg);box-shadow:0 12px 0 var(--bp)}
+.about h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.about p{margin:0 0 14px;max-width:38em}
+.about .more{font-weight:700}
+.creds{list-style:none;margin:22px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.creds li{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 16px;border-radius:16px;background:var(--paper);border:2px solid var(--rule);font-weight:700;font-size:15px;line-height:1.2}
+.creds .k{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1}
+.creds .ted .k{color:var(--bt)}
+.creds .sa img{height:22px;width:auto;display:block}
+.creds .sa .dk{display:none}
+@media (prefers-color-scheme:dark){.creds .sa .lt{display:none}.creds .sa .dk{display:block}}
+:root[data-theme=light] .creds .sa .lt{display:block}:root[data-theme=light] .creds .sa .dk{display:none}
+.creds .bk img{height:44px;width:auto;border-radius:3px;display:block}
+.creds small{display:block;font-weight:500;color:var(--dim);font-size:13px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .photo{max-width:220px}}
 </style>
-<section class="band obit" aria-labelledby="obit-h">
+<section class="band about" aria-labelledby="about-h">
   <div class="wrap">
-    <h2 id="obit-h">One day, someone else fills in your sheet.</h2>
+    <img class="photo" src="lux.jpg" alt="Lux Narayan" width="480" height="475">
     <div>
-      <p>It's called an obituary. Lux reads the New York Times obituaries every day for the life stories, and his TED talk is about what they teach the rest of us about how to live.</p>
-      <p>Over 2 million people have watched it. It's the same game, played at the very end.</p>
-      <p><a class="more" href="https://luxnarayan.com">Watch the talk at luxnarayan.com &rarr;</a></p>
+      <h2 id="about-h">Who's calling the letters</h2>
+      <p>Lux Narayan founded StreamAlive and co-founded Unmetric. His TED talk is about what newspaper obituaries teach the rest of us about how to live a fuller life, and he still reads the New York Times obituaries every day. He's spent years on stage giving talks, plus a few open mics, one of them at the Comedy Cellar. His grandfather started the first public-speaking school in Madras.</p>
+      <ul class="creds" aria-label="Where you may know Lux from">
+        <li class="ted"><span class="k">TED</span><span>Main-stage talk<small>2M+ views</small></span></li>
+        <li class="sa"><img class="lt" src="streamalive-wordmark.png" alt="StreamAlive" width="360" height="49"><img class="dk" src="streamalive-wordmark-dark.png" alt="" width="360" height="49"></li>
+        <li class="bk"><img src="book-hardcover-kindle.webp" alt="" width="640" height="552"><span>Name, Place, Animal, Thing<small>Amazon bestseller</small></span></li>
+        <li class="cc"><span class="k">&#9733;</span><span>Comedy Cellar<small>Open mic, New York</small></span></li>
+      </ul>
+      <p><a class="more" href="https://luxnarayan.com">Watch the TED talk, see the stand-up and read the rest of the story at luxnarayan.com &rarr;</a></p>
     </div>
   </div>
 </section>
 
 <style>
 .join{background:var(--bn);color:#2A1A00}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
 .join h2{font-size:clamp(34px,4.6vw,56px)}
 .join p{margin:12px 0 0;font-size:18px;max-width:30em}
-.signup{background:#FFFDF7;border-radius:18px;padding:10px;box-shadow:0 8px 0 var(--bn2);transform:rotate(-1deg)}
-.signup iframe{display:block;width:100%;height:320px;border:0;border-radius:10px;background:#fff}
-.signup .alt{display:block;text-align:center;font-size:14px;color:#5E5649;padding:6px 0 2px}
+.signup{background:#FFFDF7;color:#16130E;border-radius:20px;padding:22px;box-shadow:0 8px 0 var(--bn2);transform:rotate(-1deg);display:flex;flex-direction:column;gap:12px}
+.signup label{font-weight:700;font-size:15px}
+.signup .row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input{flex:1 1 200px;min-height:52px;padding:10px 14px;border:2px solid #D9D1C2;border-radius:12px;font:500 17px Syne,system-ui,sans-serif;background:#fff;color:#16130E}
+.signup input:focus{outline:3px solid var(--bp);outline-offset:1px}
+.signup .btn{background:#16130E;color:#FFF6E3}
+.signup .alt{font-size:13px;color:#5E5649}
 @media(max-width:760px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band join" id="join" aria-labelledby="join-h">
   <div class="wrap">
     <div>
       <h2 id="join-h">Your letter is called.</h2>
-      <p>Get <em>Name, Place, Animal, Thing</em>, the newsletter. One email when there's something worth your time, and the first invite to every workshop and show.</p>
+      <p>Get <em>Name, Place, Animal, Thing</em>, the newsletter. New stories, new tools, and the first invite to every workshop and show. Free.</p>
     </div>
-    <div class="signup">
-      <iframe src="https://npat.substack.com/embed" title="Subscribe to the Name, Place, Animal, Thing newsletter" width="480" height="320" loading="lazy" scrolling="no"></iframe>
-      <a class="alt" href="https://npat.substack.com/subscribe">Form not showing? Subscribe on Substack</a>
-    </div>
-  </div>
-</section>
-
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,60px);align-items:start}
-.about h2{font-size:clamp(30px,3.6vw,44px)}
-.about p{margin:0 0 14px}
-.about .more{font-weight:700}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" aria-labelledby="about-h">
-  <div class="wrap">
-    <h2 id="about-h">Who's calling the letters</h2>
-    <div>
-      <p>Lux Narayan is the founder of StreamAlive and co-founded Unmetric. He's spent years on stage giving talks, and a few open mics, one of them at the Comedy Cellar. His grandfather started the first public-speaking school in Madras.</p>
-      <p><a class="more" href="https://luxnarayan.com">His talks, his stand-up and the rest of the story at luxnarayan.com</a></p>
-    </div>
+    <form class="signup" action="https://npat.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      <label for="subEmail">Your email</label>
+      <div class="row">
+        <input id="subEmail" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="btn" type="submit">Subscribe free</button>
+      </div>
+      <span class="alt">Sent by Substack. Unsubscribe any time. <a href="https://npat.substack.com">Read past issues</a></span>
+    </form>
   </div>
 </section>
 </main>
