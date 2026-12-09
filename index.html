@@ -28,6 +28,13 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+button,.btn,[role=button]{cursor:pointer}
+button{font-family:inherit}
+.btn{transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.sheet .letter{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
