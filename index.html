@@ -37,6 +37,8 @@ button{font-family:inherit}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 .sheet .letter{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pform input.nope{text-decoration:line-through;text-decoration-color:#E63E34;text-decoration-thickness:2px;color:var(--dim)}
+.pwhy{font-family:Caveat,cursive;font-size:24px;color:#E63E34;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -150,6 +152,7 @@ button{font-family:inherit}
     </form>
     <div class="presult" id="pScoreBox" hidden aria-live="polite">
       <h3 id="pScore"></h3>
+      <p class="pwhy" id="pWhy" hidden></p>
       <p>Now round 2, the one grown-ups play. Any letter. True answers only.</p>
       <form class="pform two" id="pForm2" autocomplete="off">
         <label style="--c:var(--bn)">A name you've answered to<input id="qN" maxlength="40" placeholder="Parent, Boss, Friend…"></label>
@@ -380,14 +383,20 @@ a.card:hover .go span{transform:translateX(4px)}
   const cols=[['var(--bn)','var(--bn2)','#3A2400'],['var(--bp)','var(--bp2)','#fff'],['var(--ba)','var(--ba2)','#fff'],['var(--bt)','var(--bt2)','#fff']];
   let letter='';
   const paint=i=>{const c=cols[i%4];tile.style.background=c[0];tile.style.boxShadow='0 6px 0 '+c[1];tile.style.color=c[2];};
-  const call=()=>{let n=0;box.hidden=true;res.hidden=true;const t=setInterval(()=>{const i=Math.floor(Math.random()*L.length);tile.textContent=L[i];paint(n);if(++n>12){clearInterval(t);letter=tile.textContent;$('pN').focus();}},60);};
+  const call=()=>{let n=0;box.hidden=true;res.hidden=true;['pN','pP','pA','pT'].forEach(i=>$(i).classList.remove('nope'));const t=setInterval(()=>{const i=Math.floor(Math.random()*L.length);tile.textContent=L[i];paint(n);if(++n>12){clearInterval(t);letter=tile.textContent;$('pN').focus();}},60);};
   $('pCall').addEventListener('click',call);
+  ['pN','pP','pA','pT'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('nope')));
   $('pForm').addEventListener('submit',e=>{
     e.preventDefault();
-    const v=['pN','pP','pA','pT'].map(i=>$(i).value.trim());
-    const pts=v.filter(Boolean).length*10;
-    if(!pts){$('pN').focus();return;}
-    $('pScore').textContent=pts+' points'+(letter?' for '+letter:'')+'.'+(pts===40?' Clean sweep.':'');
+    if(!letter){call();return;}
+    const ids=['pN','pP','pA','pT'], v=ids.map(i=>$(i).value.trim());
+    if(!v.some(Boolean)){$('pN').focus();return;}
+    const first=w=>(w.match(/[A-Za-z]/)||[''])[0].toUpperCase();
+    const bad=[];let pts=0;
+    ids.forEach((id,k)=>{const ok=v[k]&&first(v[k])===letter;$(id).classList.toggle('nope',!!v[k]&&!ok);if(ok)pts+=10;else if(v[k])bad.push(v[k]);});
+    const q=bad.map(b=>'"'+b+'"'), list=q.length>1?q.slice(0,-1).join(', ')+' and '+q[q.length-1]:q[0];
+    $('pScore').textContent=pts+' points for '+letter+'.'+(pts===40?' Clean sweep.':'');
+    $('pWhy').hidden=!bad.length; if(bad.length)$('pWhy').textContent=list+(bad.length>1?" don't":" doesn't")+' start with '+letter+'. Nice try.';
     box.hidden=false;res.hidden=true;$('qN').focus();
   });
   $('pForm2').addEventListener('submit',e=>{
