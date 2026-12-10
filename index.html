@@ -403,8 +403,8 @@ a.card:hover .go span{transform:translateX(4px)}
     e.preventDefault();
     const nm=$('qN').value.trim(), pl=$('qP').value.trim();
     if(!pl&&!nm){$('qP').focus();return;}
-    $('pAskH').textContent='That round is worth more than 40 points.';
-    const q=(nm&&pl)?'You were "'+nm+'" in '+pl+'. What happened there that you still tell people about?':pl?'What happened in '+pl+' that you still tell people about?':'When did you first become "'+nm+'", and what happened that day?';
+    $('pAskH').textContent='That round is worth 1,000 points.';
+    const q=(nm&&pl)?'You answered to "'+nm+'" in '+pl+'. What happened there that you still tell people about?':pl?'What happened in '+pl+' that you still tell people about?':'When did you first answer to "'+nm+'", and what happened that day?';
     $('pAsk').textContent=q+' That memory is a story only you can tell. StoryMining helps you dig up the rest.';
     res.hidden=false;
   });
