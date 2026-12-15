@@ -95,7 +95,7 @@ button{font-family:inherit}
   <div class="hero">
     <div>
       <h1>A childhood game <span>that keeps becoming things.</span></h1>
-      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper word game that kids have played for generations, especially across the Indian subcontinent. Someone calls out a letter. Everyone races to fill in a name, a place, an animal and a thing before the clock runs out. Lux Narayan has turned that game into a book, a company, a way to find your own stories and, next, a comedy show.</p>
+      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper game kids have played for generations. Lux Narayan turned it into a book, a company, a way to find your stories and a comedy show.</p>
       <div class="ctas">
         <a class="btn main" href="#join">Get the free newsletter</a>
         <a class="btn ghost" href="https://storymining.life">Find your stories</a>
@@ -190,7 +190,7 @@ button{font-family:inherit}
       <li style="--c:var(--a)"><div class="yr">Feb 2021</div><h3>The book</h3><p>A modern fable about giving a better answer to <q>So, what do you do?</q> than a job title.</p></li>
       <li style="--c:var(--t)"><div class="yr">2021</div><h3>StreamAlive</h3><p>The book sent Lux to 56 livestreams to learn how to publish it. StreamAlive came from watching every one of them ignore the chat.</p></li>
       <li style="--c:var(--p)"><div class="yr">2026</div><h3>StoryMining</h3><p>The game as a map of your life: the places you lived, the names you answered to. A way to find the stories only you can tell.</p></li>
-      <li style="--c:var(--a)"><div class="yr">Coming 2027</div><h3>Roomwork</h3><p class="kind">Comedy</p><p>Crowd work. The whole crowd. Part stand-up, part improv, part music, a little magic.</p></li>
+      <li style="--c:var(--a)"><div class="yr">Now</div><h3>Roomwork</h3><p class="kind">Comedy</p><p>Crowd work. The whole crowd. Part stand-up, part improv, part music, a little magic.</p></li>
     </ol>
   </div>
 </section>
@@ -200,7 +200,7 @@ button{font-family:inherit}
 .rooms .intro{color:var(--dim);margin:12px 0 30px;max-width:36em}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{background:var(--c);color:var(--fg,#fff);border-radius:16px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px;min-height:250px;text-decoration:none;position:relative;overflow:hidden}
-.card .big{position:absolute;right:-24px;bottom:-28px;width:150px;height:150px;border-radius:32px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-family:Provokateur,system-ui,sans-serif;font-weight:700;font-size:104px;line-height:1;color:rgba(255,255,255,.4);transform:rotate(9deg);pointer-events:none}
+.card .big.gem{background:none}.card .big{position:absolute;right:-24px;bottom:-28px;width:150px;height:150px;border-radius:32px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-family:Provokateur,system-ui,sans-serif;font-weight:700;font-size:104px;line-height:1;color:rgba(255,255,255,.4);transform:rotate(9deg);pointer-events:none}
 .card h3{font-size:clamp(30px,3vw,40px)}
 .card p{margin:0;font-size:17px;max-width:26em;position:relative}
 .card .go{margin-top:auto;font-weight:700;display:inline-flex;align-items:center;gap:8px;position:relative}
@@ -224,9 +224,10 @@ a.card:hover .go span{transform:translateX(4px)}
     <p class="intro">Each one grew out of the same four words. Start wherever you like.</p>
     <div class="cards">
       <a class="card" id="storymining" href="https://storymining.life" style="--c:var(--bp)">
-        <span class="big" aria-hidden="true">S</span>
+        <span class="big gem" aria-hidden="true"><svg viewBox="0 0 120 120" width="118" height="118" focusable="false"><g transform="translate(60 62) rotate(-5)"><rect x="-48" y="-42" width="96" height="96" rx="16" fill="#120d06"/><rect x="-48" y="-48" width="96" height="96" rx="16" fill="#2B2316"/><g transform="translate(-55 -50)"><path d="M26 40 L39 24 H71 L84 40 L55 80 Z" fill="#E9B949"/><path d="M26 40 H84 L55 80 Z" fill="#C9962B"/><path d="M39 24 L46 40 H64 L71 24 Z" fill="#FFE08A"/><path d="M46 40 L55 80 L64 40 Z" fill="#B8862A"/><path d="M26 40 L39 24 H71 L84 40 L55 80 Z M26 40 H84" fill="none" stroke="#7A5A16" stroke-width="3" stroke-linejoin="round"/></g><path d="M30 -36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE08A"/></g></svg>
+</span>
         <h3>StoryMining</h3>
-        <p>Tell it one memory and see, right there, whether there's a story in it: the shape it takes and how to tell it better. Try it free, then learn the whole method in a live workshop.</p>
+        <p>Find the stories of your life. The free app is coming soon, and live sessions start in January.</p>
         <span class="go">Find your stories <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="card" id="book" href="https://geni.us/NPAT" style="--c:var(--paper);--fg:var(--ink)">
@@ -237,10 +238,10 @@ a.card:hover .go span{transform:translateX(4px)}
       </a>
       <div class="card soon" id="roomwork" style="--c:var(--ba)">
         <span class="big" aria-hidden="true">R</span>
-        <span class="tag">Comedy · Coming 2027</span>
+        <span class="tag">Comedy · Now playing small rooms</span>
         <h3>Roomwork</h3>
         <p>Crowd work. The whole crowd. Part stand-up, part improv, part music, a little magic. You supply the names, places, animals and things. Lux supplies the questionable interpretations.</p>
-        <span class="go">First dates and open mics go to the newsletter</span>
+        <span class="go">Dates go out in the newsletter</span>
       </div>
       <a class="card" id="streamalive" href="https://streamalive.com" style="--c:var(--bt)">
         <span class="sa-blk" aria-hidden="true"><img src="streamalive-icon.png" alt="" width="64" height="60"></span>
@@ -278,14 +279,14 @@ a.card:hover .go span{transform:translateX(4px)}
     <img class="photo" src="lux.jpg" alt="Lux Narayan" width="480" height="477">
     <div>
       <h2 id="about-h">Who's calling the letters</h2>
-      <p>Lux Narayan co-founded StreamAlive, and before that, Unmetric. His TED talk is about what newspaper obituaries teach the rest of us about how to live a fuller life, and he still reads the New York Times obituaries every day. He's spent years on stage giving talks, plus a few open mics, one of them at the Comedy Cellar. His grandfather started the first public-speaking school in Madras.</p>
+      <p>Lux Narayan co-founded StreamAlive and, before that, Unmetric. He's a TED speaker and a comedian, and he still reads the New York Times obituaries every day.</p>
       <ul class="creds" aria-label="Where you may know Lux from">
         <li class="ted"><span class="k">TED</span><span>Main-stage talk<small>2M+ views</small></span></li>
         <li class="sa"><img class="lt" src="streamalive-wordmark.png" alt="StreamAlive" width="360" height="49"><img class="dk" src="streamalive-wordmark-dark.png" alt="" width="360" height="49"></li>
         <li class="bk"><img src="book-hardcover-kindle.webp" alt="" width="640" height="552"><span>Name, Place, Animal, Thing<small>The book, 2021</small></span></li>
         <li class="cc"><span class="k">&#9733;</span><span>Comedy Cellar<small>Open mic, New York</small></span></li>
       </ul>
-      <p><a class="more ln-link" href="https://luxnarayan.com"><svg class="ln" viewBox="130 120 259 279" aria-hidden="true" focusable="false"><polygon points="130,130 169,130 169,352.3 312.3,352.3 342.4,389 130,389"/><polygon points="204,120.3 350,298.3 350,130 389,130 389,398.5 204,174.4"/></svg><span>Watch the TED talk, see the stand-up and read the rest of the story at luxnarayan.com &rarr;</span></a></p>
+      <p><a class="more ln-link" href="https://luxnarayan.com"><svg class="ln" viewBox="130 120 259 279" aria-hidden="true" focusable="false"><polygon points="130,130 169,130 169,352.3 312.3,352.3 342.4,389 130,389"/><polygon points="204,120.3 350,298.3 350,130 389,130 389,398.5 204,174.4"/></svg><span>The rest of the story at luxnarayan.com &rarr;</span></a></p>
     </div>
   </div>
 </section>
