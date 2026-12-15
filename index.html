@@ -95,7 +95,7 @@ button{font-family:inherit}
   <div class="hero">
     <div>
       <h1>A childhood game <span>that keeps becoming things.</span></h1>
-      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper game kids have played for generations. Lux Narayan turned it into a book, a company, a way to find your stories and a comedy show.</p>
+      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper game kids have played for generations. <a class="lede-link" href="https://luxnarayan.com">Lux Narayan</a> turned it into a book, a company, a way to find your stories and a comedy show.</p>
       <div class="ctas">
         <a class="btn main" href="#join">Get the free newsletter</a>
         <a class="btn ghost" href="https://storymining.life">Find your stories</a>
@@ -210,6 +210,13 @@ a.card:hover .go span{transform:translateX(4px)}
 #book{border:2px solid var(--rule)}
 #book .art{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:min(42%,250px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
 #book p,#book h3,#book .go{max-width:56%}
+.blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;display:grid;place-items:center;transform:rotate(8deg)}
+#roomwork p,#roomwork .go,#storymining p{max-width:calc(100% - 128px)}
+@media(max-width:520px){#roomwork p,#roomwork .go,#storymining p{max-width:none}#roomwork .tag,#storymining h3{max-width:calc(100% - 64px)}#roomwork .tag{white-space:normal}}
+.blk-sm{background:#2B2316;box-shadow:0 8px 0 var(--bp2)}
+.blk-rw{background:#fff;box-shadow:0 8px 0 var(--ba2)}
+.lede-link{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:520px){.blk{width:52px;height:52px;border-radius:13px;right:16px;top:14px;bottom:auto}.blk svg{width:34px;height:34px}.blk-sm{box-shadow:0 5px 0 var(--bp2)}.blk-rw{box-shadow:0 5px 0 var(--ba2)}}
 .sa-blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;background:#fff;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 8px 0 var(--bt2)}
 .sa-blk img{width:58px;height:auto}
 #streamalive p,#streamalive h3{max-width:calc(100% - 120px)}
@@ -224,8 +231,7 @@ a.card:hover .go span{transform:translateX(4px)}
     <p class="intro">Each one grew out of the same four words. Start wherever you like.</p>
     <div class="cards">
       <a class="card" id="storymining" href="https://storymining.life" style="--c:var(--bp)">
-        <span class="big gem" aria-hidden="true"><svg viewBox="0 0 120 120" width="118" height="118" focusable="false"><g transform="translate(60 62) rotate(-5)"><rect x="-48" y="-42" width="96" height="96" rx="16" fill="#120d06"/><rect x="-48" y="-48" width="96" height="96" rx="16" fill="#2B2316"/><g transform="translate(-55 -50)"><path d="M26 40 L39 24 H71 L84 40 L55 80 Z" fill="#E9B949"/><path d="M26 40 H84 L55 80 Z" fill="#C9962B"/><path d="M39 24 L46 40 H64 L71 24 Z" fill="#FFE08A"/><path d="M46 40 L55 80 L64 40 Z" fill="#B8862A"/><path d="M26 40 L39 24 H71 L84 40 L55 80 Z M26 40 H84" fill="none" stroke="#7A5A16" stroke-width="3" stroke-linejoin="round"/></g><path d="M30 -36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE08A"/></g></svg>
-</span>
+        <span class="blk blk-sm" aria-hidden="true"><svg viewBox="0 0 120 120" width="70" height="70" focusable="false"><g transform="translate(60 62) rotate(-5)"><g transform="translate(-55 -50)"><path d="M26 40 L39 24 H71 L84 40 L55 80 Z" fill="#E9B949"/><path d="M26 40 H84 L55 80 Z" fill="#C9962B"/><path d="M39 24 L46 40 H64 L71 24 Z" fill="#FFE08A"/><path d="M46 40 L55 80 L64 40 Z" fill="#B8862A"/><path d="M26 40 L39 24 H71 L84 40 L55 80 Z M26 40 H84" fill="none" stroke="#7A5A16" stroke-width="3" stroke-linejoin="round"/></g><path d="M30 -36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE08A"/></g></svg></span>
         <h3>StoryMining</h3>
         <p>Find the stories of your life. The free app is coming soon, and live sessions start in January.</p>
         <span class="go">Find your stories <span aria-hidden="true">&rarr;</span></span>
@@ -237,7 +243,7 @@ a.card:hover .go span{transform:translateX(4px)}
         <span class="go">Get it on Amazon <span aria-hidden="true">&rarr;</span></span>
       </a>
       <div class="card soon" id="roomwork" style="--c:var(--ba)">
-        <span class="big" aria-hidden="true">R</span>
+        <span class="blk blk-rw" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" focusable="false" fill="none" stroke="#2B2316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="8" width="16" height="28" rx="8" fill="#7B5BD6"/><path d="M16 30a16 16 0 0 0 32 0"/><path d="M32 46v10M24 56h16"/><path d="M8 14l5 3M6 26h6M56 14l-5 3M58 26h-6"/></svg></span>
         <span class="tag">Comedy · Now playing small rooms</span>
         <h3>Roomwork</h3>
         <p>Crowd work. The whole crowd. Part stand-up, part improv, part music, a little magic. You supply the names, places, animals and things. Lux supplies the questionable interpretations.</p>
@@ -410,6 +416,33 @@ a.card:hover .go span{transform:translateX(4px)}
     res.hidden=false;
   });
 }
+</script>
+<script>
+/* In-page links glide: speed up, then slow down into place. Off for people who ask for reduced motion. */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function glide(el, hash){
+    var mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    var to = Math.max(0, el.getBoundingClientRect().top + scrollY - mt), from = scrollY, d = to - from;
+    if (reduce || Math.abs(d) < 4){ scrollTo(0, to); if (hash) history.pushState(null, '', hash); return; }
+    var dur = Math.min(1100, Math.max(550, Math.abs(d) * 0.35)), t0 = null;
+    var html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
+    function step(ts){ if (t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / dur);
+      scrollTo(0, from + d * ease(p));
+      if (p < 1) requestAnimationFrame(step); else { var fix = el.getBoundingClientRect().top - mt; if (Math.abs(fix) > 2) scrollTo(0, scrollY + fix); html.style.scrollBehavior = prev; if (hash) history.pushState(null, '', hash); } }
+    requestAnimationFrame(step);
+  }
+  window.glideTo = glide;
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.host !== location.host || a.pathname !== location.pathname || !a.hash) return;
+    var el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault(); glide(el, a.hash);
+  });
+})();
 </script>
 </body>
 </html>
