@@ -210,13 +210,13 @@ a.card:hover .go span{transform:translateX(4px)}
 #book{border:2px solid var(--rule)}
 #book .art{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:min(42%,250px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
 #book p,#book h3,#book .go{max-width:56%}
-.blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;display:grid;place-items:center;transform:rotate(8deg)}
+.wtile{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;display:grid;place-items:center;transform:rotate(8deg)}
 #roomwork p,#roomwork .go,#storymining p{max-width:calc(100% - 128px)}
 @media(max-width:520px){#roomwork p,#roomwork .go,#storymining p{max-width:none}#roomwork .tag,#storymining h3{max-width:calc(100% - 64px)}#roomwork .tag{white-space:normal}}
-.blk-sm{background:#2B2316;box-shadow:0 8px 0 var(--bp2)}
-.blk-rw{background:#fff;box-shadow:0 8px 0 var(--ba2)}
+.wt-sm{background:#2B2316;box-shadow:0 8px 0 var(--bp2)}
+.wt-rw{background:#fff;box-shadow:0 8px 0 var(--ba2)}
 .lede-link{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-@media(max-width:520px){.blk{width:52px;height:52px;border-radius:13px;right:16px;top:14px;bottom:auto}.blk svg{width:34px;height:34px}.blk-sm{box-shadow:0 5px 0 var(--bp2)}.blk-rw{box-shadow:0 5px 0 var(--ba2)}}
+@media(max-width:520px){.wtile{width:52px;height:52px;border-radius:13px;right:16px;top:14px;bottom:auto}.wtile svg{width:34px;height:34px}.wt-sm{box-shadow:0 5px 0 var(--bp2)}.wt-rw{box-shadow:0 5px 0 var(--ba2)}}
 .sa-blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;background:#fff;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 8px 0 var(--bt2)}
 .sa-blk img{width:58px;height:auto}
 #streamalive p,#streamalive h3{max-width:calc(100% - 120px)}
@@ -231,7 +231,7 @@ a.card:hover .go span{transform:translateX(4px)}
     <p class="intro">Each one grew out of the same four words. Start wherever you like.</p>
     <div class="cards">
       <a class="card" id="storymining" href="https://storymining.life" style="--c:var(--bp)">
-        <span class="blk blk-sm" aria-hidden="true"><svg viewBox="0 0 120 120" width="70" height="70" focusable="false"><g transform="translate(60 62) rotate(-5)"><g transform="translate(-55 -50)"><path d="M26 40 L39 24 H71 L84 40 L55 80 Z" fill="#E9B949"/><path d="M26 40 H84 L55 80 Z" fill="#C9962B"/><path d="M39 24 L46 40 H64 L71 24 Z" fill="#FFE08A"/><path d="M46 40 L55 80 L64 40 Z" fill="#B8862A"/><path d="M26 40 L39 24 H71 L84 40 L55 80 Z M26 40 H84" fill="none" stroke="#7A5A16" stroke-width="3" stroke-linejoin="round"/></g><path d="M30 -36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE08A"/></g></svg></span>
+        <span class="wtile wt-sm" aria-hidden="true"><svg viewBox="0 0 120 120" width="70" height="70" focusable="false"><g transform="translate(60 62) rotate(-5)"><g transform="translate(-55 -50)"><path d="M26 40 L39 24 H71 L84 40 L55 80 Z" fill="#E9B949"/><path d="M26 40 H84 L55 80 Z" fill="#C9962B"/><path d="M39 24 L46 40 H64 L71 24 Z" fill="#FFE08A"/><path d="M46 40 L55 80 L64 40 Z" fill="#B8862A"/><path d="M26 40 L39 24 H71 L84 40 L55 80 Z M26 40 H84" fill="none" stroke="#7A5A16" stroke-width="3" stroke-linejoin="round"/></g><path d="M30 -36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE08A"/></g></svg></span>
         <h3>StoryMining</h3>
         <p>Find the stories of your life. The free app is coming soon, and live sessions start in January.</p>
         <span class="go">Find your stories <span aria-hidden="true">&rarr;</span></span>
@@ -243,7 +243,7 @@ a.card:hover .go span{transform:translateX(4px)}
         <span class="go">Get it on Amazon <span aria-hidden="true">&rarr;</span></span>
       </a>
       <div class="card soon" id="roomwork" style="--c:var(--ba)">
-        <span class="blk blk-rw" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" focusable="false" fill="none" stroke="#2B2316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="8" width="16" height="28" rx="8" fill="#7B5BD6"/><path d="M16 30a16 16 0 0 0 32 0"/><path d="M32 46v10M24 56h16"/><path d="M8 14l5 3M6 26h6M56 14l-5 3M58 26h-6"/></svg></span>
+        <span class="wtile wt-rw" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" focusable="false" fill="none" stroke="#2B2316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="8" width="16" height="28" rx="8" fill="#7B5BD6"/><path d="M16 30a16 16 0 0 0 32 0"/><path d="M32 46v10M24 56h16"/><path d="M8 14l5 3M6 26h6M56 14l-5 3M58 26h-6"/></svg></span>
         <span class="tag">Comedy · Now playing small rooms</span>
         <h3>Roomwork</h3>
         <p>Crowd work. The whole crowd. You supply the material, Lux supplies the questionable interpretations.</p>
