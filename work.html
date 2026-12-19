@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play it at work: a 15-minute round of Name, Place, Animal, Thing</title>
+<meta name="description" content="A free 15-minute round of Name, Place, Animal, Thing for your team meeting, in the office and on Zoom together. Call a letter, then hear one story.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://npat.life/work.html">
+<meta property="og:title" content="Play it at work">
+<meta property="og:description" content="A free 15-minute round of Name, Place, Animal, Thing for your team meeting.">
+<meta property="og:image" content="https://npat.life/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" href="npat-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Caveat:wght@600&display=swap">
+<style>
+@font-face{font-family:Provokateur;src:url(fonts/provokateur-webfont.woff2) format("woff2"),url(fonts/provokateur-webfont.woff) format("woff");font-weight:normal;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE4,#0D0D0D);--ink:light-dark(#16130E,#F0ECE4);--dim:light-dark(#5E5649,#A8A091);--paper:light-dark(#FFFDF7,#1A1812);--rule:light-dark(#D9D1C2,#3A352C);--bn:#F5A623;--bn2:#C98410;--bp:#2E9B4E;--bp2:#1F7538;--ba:#7B5BD6;--ba2:#5A3FB0;--bt:#E63E34;--bt2:#B02A21}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Syne,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Provokateur,system-ui,sans-serif;font-weight:normal;line-height:1;letter-spacing:.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);max-width:1240px;margin:0 auto}
+.top img{display:block;height:52px;width:auto}
+.top a.home{font-size:15px;text-decoration:none;padding:10px 0}.top a.home:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;font:700 17px Syne,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--bn);outline-offset:3px}
+.hero h1{font-size:clamp(46px,6vw,88px)}
+.hero .lead{font-size:clamp(19px,1.4vw + 12px,23px);max-width:34em;margin:18px 0 0}
+.caller{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--paper);border:2px solid var(--rule);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.tile{display:grid;place-items:center;width:clamp(130px,16vw,200px);aspect-ratio:1;border-radius:22%;font:clamp(84px,11vw,140px)/1 Provokateur,system-ui,sans-serif;color:#fff;background:var(--bt);box-shadow:0 10px 0 var(--bt2);transform:rotate(-4deg)}
+.caller p{margin:12px 0 0;color:var(--dim)}
+.cols{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cols span{padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;background:var(--c)}
+.timer{font-family:Caveat,cursive;font-size:30px;margin-left:14px;vertical-align:middle}
+.guide h2,.qs h2{font-size:clamp(32px,3.4vw,48px)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:2px solid var(--rule);border-radius:20px;padding:18px}
+.steps .n{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:#fff;font:26px/1 Provokateur,sans-serif;background:var(--c);box-shadow:0 4px 0 var(--c2)}
+.steps b{display:block;font-size:19px;margin:2px 0 4px}.steps p{margin:0;color:var(--dim)}
+.rules{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.rules span{border:2px dashed var(--rule);border-radius:999px;padding:8px 16px;font-size:15px}
+.qs ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qs li{font-family:Caveat,cursive;font-size:clamp(26px,2.2vw,32px);line-height:1.1;background:var(--paper);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px}
+.more{background:#16130E;color:#FFF6E3;border-radius:28px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+.more h2{font-size:clamp(30px,3.2vw,46px)}.more p{margin:12px 0 0;color:#D9D1C2}
+.more .btn{background:#F5A623;border-color:#F5A623;color:#16130E}
+.foot{border-top:1px solid var(--rule);padding:24px max(5vw,16px) 36px;color:var(--dim);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+@media(max-width:720px){.caller,.more{grid-template-columns:minmax(0,1fr)}.qs ul{grid-template-columns:minmax(0,1fr)}.tile{margin:0 auto 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./" aria-label="Name, Place, Animal, Thing home"><img src="npat-logo.svg" alt="Name, Place, Animal, Thing"></a>
+  <a class="home" href="./">Play the full game &rarr;</a>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <h1>Play it at work.</h1>
+    <p class="lead">A 15-minute round of Name, Place, Animal, Thing for your team meeting. In the office and on Zoom together. Free, and nothing to sign up for.</p>
+    <div class="caller">
+      <div class="tile" id="tile" aria-live="polite">?</div>
+      <div>
+        <div class="cols"><span style="--c:var(--bn);color:#3A2400">Name</span><span style="--c:var(--bp)">Place</span><span style="--c:var(--ba)">Animal</span><span style="--c:var(--bt)">Thing</span></div>
+        <button class="btn" type="button" id="call">Call a letter</button><span class="timer" id="timer" aria-live="polite"></span>
+        <p>Share your screen and press the button. Everyone gets 2 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band guide">
+  <div class="wrap">
+    <h2>How to run the round</h2>
+    <ol class="steps">
+      <li style="--c:var(--bn);--c2:var(--bn2)"><span class="n">1</span><div><b>Call a letter.</b><p>Everyone writes a name, a place, an animal and a thing starting with it. A notebook, the chat or a sticky note all work.</p></div></li>
+      <li style="--c:var(--bp);--c2:var(--bp2)"><span class="n">2</span><div><b>Read them out.</b><p>The made-up ones get the biggest laughs. Let them.</p></div></li>
+      <li style="--c:var(--ba);--c2:var(--ba2)"><span class="n">3</span><div><b>Pick one place.</b><p>Ask the person who wrote it: "Who were you there?" They get a minute.</p></div></li>
+      <li style="--c:var(--bt);--c2:var(--bt2)"><span class="n">4</span><div><b>Ask one more question.</b><p>Pick one from the list below. Then listen.</p></div></li>
+      <li style="--c:#16130E;--c2:#000"><span class="n">5</span><div><b>Close the round.</b><p>"Same time next week, new letter, new person in the hot seat."</p></div></li>
+    </ol>
+    <div class="rules"><span>No M? Take N.</span><span>Any place counts, even a kitchen.</span><span>Anyone can pass.</span><span>Stories from any age.</span></div>
+  </div>
+</section>
+
+<section class="band qs">
+  <div class="wrap">
+    <h2>One more question</h2>
+    <ul>
+      <li style="--c:var(--bn)">How old were you?</li>
+      <li style="--c:var(--bp)">What did it sound like there?</li>
+      <li style="--c:var(--ba)">What were you nervous about?</li>
+      <li style="--c:var(--bt)">What did you learn there that you still use?</li>
+      <li style="--c:var(--bp)">What happened next?</li>
+      <li style="--c:var(--ba)">What would you tell yourself back then?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap more">
+    <div>
+      <h2>Want the full version?</h2>
+      <p>Lux runs a 90-minute StoryMining session for your whole team, in the office and on Zoom together. Everyone finds a story, and the team sees where its people come from.</p>
+    </div>
+    <a class="btn" href="https://storymining.life/teams.html">StoryMining for teams &rarr;</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Name, Place, Animal, Thing, from <a href="https://luxnarayan.com">Lux Narayan</a></span>
+    <span><a href="./">npat.life</a> · <a href="https://storymining.life">StoryMining</a> · <a href="https://npat.substack.com">Newsletter</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var L='ABCDEFGHIJKLMNOPRSTW', tile=document.getElementById('tile'), btn=document.getElementById('call'), timer=document.getElementById('timer');
+  var cols=[['#F5A623','#C98410','#3A2400'],['#2E9B4E','#1F7538','#fff'],['#7B5BD6','#5A3FB0','#fff'],['#E63E34','#B02A21','#fff']];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, tick=null;
+  function paint(i){var c=cols[i%4];tile.style.background=c[0];tile.style.boxShadow='0 10px 0 '+c[1];tile.style.color=c[2];}
+  function count(){clearInterval(tick);var left=120;function show(){var m=Math.floor(left/60),s=left%60;timer.textContent=left>0?m+':'+(s<10?'0':'')+s:'Pens down.';}show();tick=setInterval(function(){left--;show();if(left<=0)clearInterval(tick);},1000);}
+  btn.addEventListener('click',function(){
+    var n=0,spins=reduce?1:14;timer.textContent='';
+    var t=setInterval(function(){var i=Math.floor(Math.random()*L.length);tile.textContent=L[i];paint(n);if(++n>=spins){clearInterval(t);btn.textContent='Call another letter';count();}},reduce?0:70);
+  });
+})();
+</script>
+</body>
+</html>
