@@ -54,6 +54,7 @@ a{color:inherit}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
 @media(max-width:720px){.caller,.more{grid-template-columns:minmax(0,1fr)}.qs ul{grid-template-columns:minmax(0,1fr)}.tile{margin:0 auto 6px}}
+@media(max-width:720px){.caller{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tile call" "tile timer" "cols cols" "p p";gap:10px 18px;align-items:center;margin-top:24px;padding:18px}.caller>div:last-child{display:contents}.tile{grid-area:tile;width:88px;margin:0 0 6px;font-size:58px;box-shadow:0 6px 0 var(--bt2)}#call{grid-area:call;justify-self:start;align-self:end;min-height:46px;padding:9px 18px;font-size:15px;text-align:center}.timer{grid-area:timer;margin:0;align-self:start;font-size:26px;line-height:1}.cols{grid-area:cols;flex-wrap:nowrap;gap:6px;margin:6px 0 0}.cols span{flex:1 1 auto;text-align:center;padding:5px 8px;font-size:13px}.caller p{grid-area:p;margin:0;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
