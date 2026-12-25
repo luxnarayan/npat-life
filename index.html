@@ -226,6 +226,12 @@ a.card:hover .go span{transform:translateX(4px)}
 @media(max-width:520px){#roomwork p,#roomwork .go,#storymining p{max-width:none}#roomwork .tag,#storymining h3{max-width:calc(100% - 64px)}#roomwork .tag{white-space:normal}}
 .wt-sm{background:#2B2316;box-shadow:0 8px 0 var(--bp2)}
 .wt-rw{background:#fff;box-shadow:0 8px 0 var(--ba2)}
+.rw-live[hidden],#rw-dates[hidden]{display:none}
+.rw-live{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#2B2316;font:700 19px/1 Syne,"Helvetica Neue",Arial,sans-serif;text-decoration:none;position:relative;box-shadow:0 5px 0 var(--ba2);animation:rw-glow 2s ease-out infinite}
+.rw-live:hover{background:#F3EEE4}
+.rw-dot{width:12px;height:12px;border-radius:50%;background:#E63E34;animation:rw-dot 1.2s ease-in-out infinite}
+@keyframes rw-glow{0%{box-shadow:0 5px 0 var(--ba2),0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 5px 0 var(--ba2),0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 5px 0 var(--ba2),0 0 0 0 rgba(255,255,255,0)}}
+@keyframes rw-dot{50%{opacity:.35}}
 .lede-link{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:520px){.wtile{width:52px;height:52px;border-radius:13px;right:16px;top:14px;bottom:auto}.wtile svg{width:34px;height:34px}.wt-sm{box-shadow:0 5px 0 var(--bp2)}.wt-rw{box-shadow:0 5px 0 var(--ba2)}}
 .sa-blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;background:#fff;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 8px 0 var(--bt2)}
@@ -258,7 +264,8 @@ a.card:hover .go span{transform:translateX(4px)}
         <span class="tag">Comedy · Now playing small rooms</span>
         <h3>Roomwork</h3>
         <p>Crowd work. The whole crowd. You supply the material, Lux supplies the questionable interpretations.</p>
-        <span class="go">Dates go out in the newsletter</span>
+        <span class="go" id="rw-dates">Dates go out in the newsletter</span>
+        <a class="rw-live" id="rw-live" href="https://luxnarayan.com/live/?a=1" target="_blank" rel="noopener" hidden><span class="rw-dot" aria-hidden="true"></span>Live now <span aria-hidden="true">&rarr;</span></a>
       </div>
       <a class="card" id="streamalive" href="https://streamalive.com" style="--c:var(--bt)">
         <span class="sa-blk" aria-hidden="true"><img src="streamalive-icon.png" alt="" width="64" height="60"></span>
@@ -459,6 +466,13 @@ a.card:hover .go span{transform:translateX(4px)}
     e.preventDefault(); glide(el, a.hash);
   });
 })();
+</script>
+<script>
+/* Roomwork Live button: asks the show's server whether Lux has it switched on (the same switch as luxnarayan.com); checks again every 30 s. Stays hidden if the server can't be reached. */
+(function(){var b=document.getElementById('rw-live'),d=document.getElementById('rw-dates');if(!b)return;
+function set(on){b.hidden=!on;if(d)d.hidden=on;}
+function check(){if(document.hidden)return;fetch('https://joker.aluxtinas.workers.dev/state?a=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){set(!!(s&&s.site));}).catch(function(){set(false);});}
+check();setInterval(check,30000);document.addEventListener('visibilitychange',check);})();
 </script>
 </body>
 </html>
