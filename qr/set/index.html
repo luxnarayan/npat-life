@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>QR link</title>
+<style>
+body{margin:0;background:#0b0b0b;color:#eee;font:17px/1.4 -apple-system,system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 20px 40px}
+h1{font-size:22px;margin:0 0 6px}
+p{color:#9a9a9a;margin:6px 0 18px;font-size:15px}
+label{display:block;color:#9a9a9a;font-size:14px;margin:18px 0 6px}
+input{width:100%;box-sizing:border-box;height:52px;padding:0 14px;border-radius:12px;border:1px solid #2a2a2a;background:#151515;color:#fff;font:inherit}
+button{width:100%;height:52px;margin-top:10px;border:0;border-radius:12px;font:600 17px -apple-system,system-ui,sans-serif;background:#2a2a2a;color:#fff}
+button.go{background:#ff2e7e}
+#now{word-break:break-all;color:#fff;background:#151515;border-radius:12px;padding:12px 14px;min-height:22px}
+#msg{min-height:22px;color:#7ee08f;margin-top:14px}
+#msg.bad{color:#ff8a8a}
+a{color:#9a9a9a}
+</style></head><body>
+<h1>QR link</h1>
+<p>npat.life/qr sends people here. Set it on show day.</p>
+<div id="gate" hidden>
+  <label for="key">Show passcode (once on this phone)</label>
+  <input id="key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="-webkit-text-security:disc">
+  <button class="go" id="keygo">Continue</button>
+</div>
+<div id="main" hidden>
+  <label>Right now it goes to</label>
+  <div id="now"></div>
+  <label for="url">New link</label>
+  <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://...">
+  <button class="go" id="save">Save</button>
+  <button id="clear">Clear (back to npat.life)</button>
+  <p style="margin-top:18px"><a href="/qr/" target="_blank">Try npat.life/qr</a></p>
+</div>
+<div id="msg"></div>
+<script>
+(function(){
+var API='https://joker.aluxtinas.workers.dev', $=function(i){ return document.getElementById(i); };
+var key=function(){ try{ return localStorage.getItem('npat-key')||''; }catch(e){ return ''; } };
+var msg=function(t,bad){ $('msg').textContent=t; $('msg').className=bad?'bad':''; };
+function call(p,body){ return fetch(API+p,{method:body?'POST':'GET',headers:Object.assign({'X-Joker-Key':key()},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})
+  .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.error||('Error '+r.status)); e.status=r.status; throw e; } return j; }); }); }
+function shown(u){ $('now').textContent=u||'npat.life home page (nothing set)'; }
+function start(){ call('/admin/status').then(function(s){ $('gate').hidden=true; $('main').hidden=false; shown(s.qr); msg(''); })
+  .catch(function(e){ $('main').hidden=true; $('gate').hidden=false; msg(e.status===401?(key()?'That passcode did not work.':''):'Cannot reach the server ('+e.message+').',true); }); }
+$('keygo').onclick=function(){ try{ localStorage.setItem('npat-key',$('key').value.trim()); }catch(e){} start(); };
+$('save').onclick=function(){ var u=$('url').value.trim(); if(!/^https:\/\//i.test(u)){ msg('Use a full link that starts with https://',true); return; }
+  call('/admin/qr',{url:u}).then(function(j){ shown(j.qr); $('url').value=''; msg('Saved. npat.life/qr now goes there.'); }).catch(function(e){ msg(e.message,true); }); };
+$('clear').onclick=function(){ call('/admin/qr',{url:''}).then(function(j){ shown(j.qr); msg('Cleared. npat.life/qr goes to the home page.'); }).catch(function(e){ msg(e.message,true); }); };
+start();
+})();
+</script>
+</body></html>

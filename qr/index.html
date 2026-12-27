@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>NPAT</title>
+<style>html,body{margin:0;height:100%;background:light-dark(#F3EEE4,#0D0D0D)}</style>
+<script>
+// Sends visitors to the link Lux set for today's show (his StreamAlive session). No link set: npat.life home.
+(function(){
+  var done=false, go=function(u){ if(done) return; done=true; location.replace(/^https:\/\/[^\s]+$/.test(u||'')?u:'/'); };
+  setTimeout(function(){ go(''); },4000);
+  fetch('https://joker.aluxtinas.workers.dev/qr',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ go(j&&j.url); }).catch(function(){ go(''); });
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+</head><body></body></html>
