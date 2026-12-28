@@ -13,8 +13,9 @@ input{width:100%;box-sizing:border-box;height:52px;padding:0 14px;border-radius:
 button{width:100%;height:52px;margin-top:10px;border:0;border-radius:12px;font:600 17px -apple-system,system-ui,sans-serif;background:#2a2a2a;color:#fff}
 button.go{background:#ff2e7e}
 #now{word-break:break-all;color:#fff;background:#151515;border-radius:12px;padding:12px 14px;min-height:22px}
-#msg{min-height:22px;color:#7ee08f;margin-top:14px}
-#msg.bad{color:#ff8a8a}
+.msg{min-height:0;color:#7ee08f;margin-top:8px;font-size:15px}
+.msg:empty{display:none}
+.msg.bad{color:#ff8a8a}
 a{color:#9a9a9a}
 </style></head><body>
 <h1>QR link</h1>
@@ -23,12 +24,14 @@ a{color:#9a9a9a}
   <label for="key">Show passcode (once on this phone)</label>
   <input id="key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="-webkit-text-security:disc">
   <button class="go" id="keygo">Continue</button>
+  <div class="msg" id="gmsg"></div>
 </div>
 <div id="main" hidden>
   <label>Right now it goes to</label>
   <div id="now"></div>
   <label for="url">New link</label>
-  <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://...">
+  <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="streamalive.com/...">
+  <div class="msg" id="msg"></div>
   <button class="go" id="save">Save</button>
   <button id="clear">Clear (back to npat.life)</button>
   <p style="margin-top:18px"><a href="/qr/" target="_blank">Try npat.life/qr</a></p>
@@ -36,20 +39,23 @@ a{color:#9a9a9a}
   <img src="npat-life-qr.png?v=2" alt="QR code for npat.life/qr" style="width:100%;max-width:360px;display:block;border-radius:12px">
   <p><a href="npat-life-qr.png?v=2" download="npat-life-qr.png">Download the QR image</a></p>
 </div>
-<div id="msg"></div>
 <script>
 (function(){
 var API='https://joker.aluxtinas.workers.dev', $=function(i){ return document.getElementById(i); };
 var key=function(){ try{ return localStorage.getItem('npat-key')||''; }catch(e){ return ''; } };
-var msg=function(t,bad){ $('msg').textContent=t; $('msg').className=bad?'bad':''; };
+var msg=function(t,bad){ var m=$('main').hidden?$('gmsg'):$('msg'); $('msg').textContent=''; $('gmsg').textContent=''; m.textContent=t; m.className='msg'+(bad?' bad':''); };
+// a bare address like streamalive.com/abc gets https:// added; http:// and anything that isn't a web address are refused
+function clean(u){ u=u.trim(); if(!u) return null; if(/^http:\/\//i.test(u)) return {bad:'Use the https:// version of the link.'};
+  if(!/^https:\/\//i.test(u)){ if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^[^\/]+\.[a-z]{2,}(:\d+)?(\/|$)/i.test(u)) return {bad:'That doesn\'t look like a web address.'}; u='https://'+u.replace(/^\/+/,''); }
+  try{ var x=new URL(u); if(!/\./.test(x.hostname)||x.username||x.password) throw 0; return {url:x.href}; }catch(e){ return {bad:'That doesn\'t look like a web address.'}; } }
 function call(p,body){ return fetch(API+p,{method:body?'POST':'GET',headers:Object.assign({'X-Joker-Key':key()},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})
   .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.error||('Error '+r.status)); e.status=r.status; throw e; } return j; }); }); }
 function shown(u){ $('now').textContent=u||'npat.life home page (nothing set)'; }
 function start(){ call('/admin/status').then(function(s){ $('gate').hidden=true; $('main').hidden=false; shown(s.qr); msg(''); })
   .catch(function(e){ $('main').hidden=true; $('gate').hidden=false; msg(e.status===401?(key()?'That passcode did not work.':''):'Cannot reach the server ('+e.message+').',true); }); }
 $('keygo').onclick=function(){ try{ localStorage.setItem('npat-key',$('key').value.trim()); }catch(e){} start(); };
-$('save').onclick=function(){ var u=$('url').value.trim(); if(!/^https:\/\//i.test(u)){ msg('Use a full link that starts with https://',true); return; }
-  call('/admin/qr',{url:u}).then(function(j){ shown(j.qr); $('url').value=''; msg('Saved. npat.life/qr now goes there.'); }).catch(function(e){ msg(e.message,true); }); };
+$('save').onclick=function(){ var c=clean($('url').value); if(!c){ msg('Type or paste a link first.',true); return; } if(c.bad){ msg(c.bad,true); return; }
+  call('/admin/qr',{url:c.url}).then(function(j){ shown(j.qr); $('url').value=''; msg('Saved. npat.life/qr now goes there.'); }).catch(function(e){ msg(e.message,true); }); };
 $('clear').onclick=function(){ call('/admin/qr',{url:''}).then(function(j){ shown(j.qr); msg('Cleared. npat.life/qr goes to the home page.'); }).catch(function(e){ msg(e.message,true); }); };
 start();
 })();
