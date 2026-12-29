@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name, Place, Animal, Thing</title>
+<meta name="description" content="Roomwork is a new comedy format where the whole audience feeds the show from their phones. Name, Place, Animal, Thing is now booking India and nearby for April 2027.">
+<link rel="icon" href="/npat-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120f0b;--panel:#1d1812;--line:#30281f;--ink:#f7f2e9;--dim:#a39888;--soft:#d9d0c2;--n:#f5a623;--p:#2f9e52;--a:#7b5bd6;--t:#e53c33}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+nav img{height:30px;width:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--n);box-shadow:0 0 0 4px rgba(245,166,35,.18)}
+.hero{padding:48px 0 80px;text-align:center}
+.hero .tiles{width:100%;max-width:760px;margin:0 auto 48px}
+.eyebrow,.label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--dim);margin:0 0 14px}
+h1{font-size:clamp(40px,7.4vw,76px);line-height:1;font-weight:900;letter-spacing:-.02em;margin:0 auto;max-width:13ch}
+.tag{font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--n);margin:22px 0 0}
+.lede{font-size:clamp(18px,2.3vw,21px);color:var(--soft);max-width:640px;margin:22px auto 0}
+h2{font-size:clamp(30px,4.8vw,46px);line-height:1.05;font-weight:900;letter-spacing:-.015em;margin:0 0 14px}
+.what{border-top:1px solid var(--line);padding:72px 0}
+.what p.big{font-size:clamp(19px,2.4vw,23px);color:var(--soft);max-width:720px;margin:0}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.scale>div{border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.scale b{display:block;font-size:20px;font-weight:800}
+.scale span{color:var(--dim);font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#3a3127}
+.dots i.on{background:var(--ink)}
+.scale .you{background:var(--n);border-color:var(--n);color:#221303}
+.scale .you span{color:#4a2e08}
+.scale .you .dots i{background:#221303}
+@media(max-width:640px){.scale{grid-template-columns:1fr}}
+.feel{background:var(--panel);padding:80px 0}
+.moments{margin-top:36px}
+.moment{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}
+.moment:last-child{border-bottom:1px solid var(--line)}
+.moment small{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.moment p{margin:0;font-size:clamp(20px,2.2vw,25px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+@media(max-width:640px){.moment{grid-template-columns:1fr;gap:6px}}
+.segs{padding:80px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.seg{position:relative;background:var(--panel);border-radius:24px;padding:30px 30px 32px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;overflow:hidden}
+.seg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.seg img{width:84px}
+.seg small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.seg h3{margin:4px 0 8px;font-size:clamp(24px,3vw,30px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.seg p{margin:0;color:var(--soft);font-size:16px}
+.seg.n{--c:var(--n)}.seg.p{--c:var(--p)}.seg.a{--c:var(--a)}.seg.t{--c:var(--t)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:30px 16px;text-align:center}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-size:clamp(26px,4.2vw,40px);line-height:1.05;font-weight:900}
+.facts span{display:block;margin-top:6px;color:var(--dim);font-size:15px}
+@media(max-width:640px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
+.host{padding:80px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.host{grid-template-columns:1fr}}
+.box{background:var(--panel);border-radius:24px;padding:32px 30px}
+.box h3{margin:0 0 16px;font-size:24px;font-weight:900}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:12px 0 12px 26px;border-top:1px solid var(--line);position:relative;color:var(--soft)}
+.box li::before{content:"";position:absolute;left:2px;top:22px;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.box.fit{--c:var(--p)}.box.need{--c:var(--a)}
+.book{background:linear-gradient(135deg,#2a1a06 0%,#1d1812 60%);border-top:1px solid #3d2a10;border-bottom:1px solid #3d2a10;padding:80px 0}
+.when{display:inline-block;background:var(--n);color:#221303;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:8px 16px;margin-bottom:20px}
+.book p{font-size:clamp(18px,2.3vw,21px);color:var(--soft);max-width:640px;margin:0}
+.book p+p{margin-top:12px}
+.bio{padding:80px 0;display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center}
+@media(max-width:640px){.bio{grid-template-columns:1fr;gap:12px}}
+.bio p{margin:0 0 12px;color:var(--soft);font-size:18px}
+.bio ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.bio li a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}.bio li a:hover{border-color:var(--n);color:var(--ink)}.bio li a::after{content:" \2197";color:var(--n)}
+.inl{color:var(--ink);text-decoration:underline;text-decoration-color:var(--n);text-underline-offset:3px}
+.me{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:28px;border:6px solid var(--n);box-shadow:0 0 0 6px var(--bg),0 0 0 7px #3d2a10}
+.cta{background:var(--n);color:#221303}
+.cta .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+.cta p{margin:8px 0 0;font-weight:600;font-size:18px}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 48px;align-items:start}
+@media(max-width:760px){.cta .wrap{grid-template-columns:1fr}}
+.hf{background:#221303;color:var(--ink);border-radius:24px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+@media(max-width:560px){.hf{grid-template-columns:1fr;padding:22px}}
+.hf .full{grid-column:1/-1}
+.hf label{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#d9c3a0;margin:0 0 7px}
+.hf label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;color:#9c8566}
+.hf input,.hf select,.hf textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid #4a3416;border-radius:12px;padding:12px 14px;min-height:48px;appearance:none;-webkit-appearance:none}
+.hf select{background-image:linear-gradient(45deg,transparent 50%,var(--n) 50%),linear-gradient(135deg,var(--n) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.hf select:invalid{color:#8a7a66}
+.hf option{color:var(--ink);background:var(--bg)}
+.hf textarea{min-height:110px;resize:vertical;line-height:1.5}
+.hf input::placeholder,.hf textarea::placeholder{color:#7d6f5d}
+.hf input:focus,.hf select:focus,.hf textarea:focus{outline:none;border-color:var(--n);box-shadow:0 0 0 3px rgba(245,166,35,.25)}
+.hf .bad{border-color:var(--t)}
+.hf .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hf button{grid-column:1/-1;font:inherit;font-weight:900;font-size:18px;color:#221303;background:var(--n);border:0;border-radius:14px;min-height:54px;padding:14px 24px;cursor:pointer}
+.hf button:hover{background:#ffb83d}
+.hf button:disabled{opacity:.6;cursor:wait}
+.hf .msg{grid-column:1/-1;margin:0;font-size:15px;font-weight:600;color:#ff8b80;min-height:0}
+.hf .msg:empty{display:none}
+.thanks{background:#221303;color:var(--ink);border-radius:24px;padding:36px 30px}
+.thanks h3{margin:0 0 10px;font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.thanks p{margin:0;color:var(--soft);font-size:18px}
+.thanks .mark{width:48px;height:48px;border-radius:50%;background:var(--n);color:#221303;display:grid;place-items:center;font-size:26px;font-weight:900;margin-bottom:18px}
+footer{display:flex;justify-content:center;padding:40px 24px 48px}
+.world{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--ink)}
+.world img{width:130px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.world small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--dim)}
+.world b{display:block;font-size:18px;font-weight:900}
+.world em{font-style:normal;color:var(--n);font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><img src="roomwork.png" alt="Roomwork" width="470" height="100"><span class="pill"><i></i>Now booking · April 2027</span></nav>
+  <header class="hero">
+    <img class="tiles" src="tiles.png" alt="Name, Place, Animal, Thing" width="1200" height="345">
+    <p class="eyebrow">Name, Place, Animal, Thing · A Roomwork show</p>
+    <h1>A comedy show the whole room writes.</h1>
+    <p class="tag">Crowd work. The whole crowd.</p>
+    <p class="lede">Roomwork is a new comedy format. Everyone in the audience feeds the show from their phone, and Lux turns what they send into stories, songs, magic and rap, right there on stage.</p>
+  </header>
+</div>
+
+<section class="what"><div class="wrap">
+  <p class="label">What Roomwork means</p>
+  <h2>Everybody is in the act.</h2>
+  <p class="big">Comedy has always had a stage and an audience. Roomwork hands the audience the material. Every line comes from someone in the seats, so every night belongs to the room it happens in.</p>
+  <div class="scale">
+    <div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Stand-up</b><span>One voice, on stage.</span></div>
+    <div><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><b>Crowd work</b><span>One voice, plus the front row.</span></div>
+    <div class="you"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Roomwork</b><span>Every voice in the room.</span></div>
+  </div>
+</div></section>
+
+<section class="feel"><div class="wrap">
+  <p class="label">What the room feels like</p>
+  <h2>Strangers walk in. A cast walks out.</h2>
+  <div class="moments">
+    <div class="moment"><small>The first minute</small><p>Phones come out, and for once that's the whole idea.</p></div>
+    <div class="moment"><small>Somewhere in the middle</small><p>The room is laughing at something it wrote ten seconds ago.</p></div>
+    <div class="moment"><small>The finale</small><p>Everyone hears their own words come back as a song.</p></div>
+    <div class="moment"><small>On the way home</small><p>People are still arguing about how he did the magic.</p></div>
+  </div>
+</div></section>
+
+<section class="segs"><div class="wrap">
+  <p class="label">The show</p>
+  <h2>Four segments, one night.</h2>
+  <div class="grid">
+    <div class="seg n"><img src="tile-name.png" alt="" width="183" height="220"><div><h3>Talking blues</h3><p>A story, half spoken and half sung, with the room's words in it.</p></div></div>
+    <div class="seg p"><img src="tile-place.png" alt="" width="159" height="220"><div><h3>Magic</h3><p>The room makes a choice. Lux already knew.</p></div></div>
+    <div class="seg a"><img src="tile-animal.png" alt="" width="157" height="220"><div><h3>Crowdsourced music</h3><p>The audience becomes the band.</p></div></div>
+    <div class="seg t"><img src="tile-thing.png" alt="" width="188" height="220"><div><h3>Freestyle hip hop</h3><p>Everything the room said all night, rapped back on the spot.</p></div></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="facts">
+    <div><b>45 min</b><span>one show, start to finish</span></div>
+    <div><b>Clean</b><span>PG-13, for colleges and companies</span></div>
+    <div><b>Every phone</b><span>joins with a tap, nothing to download</span></div>
+  </div>
+  <section class="host">
+    <div class="box fit"><h3>Made for</h3><ul>
+      <li>Ticketed nights at a club, cafe or auditorium</li>
+      <li>Company offsites and team nights</li>
+      <li>College fests and campus nights</li>
+      <li>A private evening with a roomful of friends</li></ul></div>
+    <div class="box need"><h3>What a host brings</h3><ul>
+      <li>A room and an audience who like to play</li>
+      <li>A projector or a big screen</li>
+      <li>A mic and a sound system</li>
+      <li>Steady Wi-Fi</li></ul></div>
+  </section>
+</div>
+
+<section class="book"><div class="wrap">
+  <span class="when">Now booking · India and nearby · April 2027</span>
+  <h2>Be the first to bring Roomwork to your city.</h2>
+  <p>Lux will be in India in April 2027 and is booking venues now. Shillong is pencilled in for April 16 and 17. Every other date is open.</p>
+  <p>A video of the full show is on the way.</p>
+</div></section>
+
+<div class="wrap">
+  <section class="bio">
+    <div><img class="me" src="lux.jpg" alt="Lux Narayan" width="600" height="600"></div>
+    <div>
+      <p class="label">Your host</p><h2>Lux Narayan</h2>
+      <p>Comedian, TED speaker and author of <i>Name, Place, Animal, Thing</i>, the book this show grew out of.</p>
+      <p>He has done stand-up at New York's Comedy Cellar. He built <a class="inl" href="https://streamalive.com">StreamAlive</a> and <a class="inl" href="https://mouthband.com">MouthBand</a>, the software that lets a whole room talk back and play along.</p>
+      <ul><li><a href="https://www.ted.com/talks/lux_narayan_what_i_learned_from_2_000_obituaries">TED talk, 2M+ views</a></li><li><a href="https://www.npr.org/2018/09/07/645360945/lux-narayan-what-do-obituaries-teach-us-about-lives-well-lived">NPR's TED Radio Hour</a></li><li><a href="https://www.youtube.com/watch?v=nMrwt_ZaDq4">Comedy Cellar, New York</a></li><li><a href="https://luxnarayan.com">Website</a></li></ul>
+    </div>
+  </section>
+</div>
+
+<div class="cta" id="host"><div class="wrap">
+  <div><h2>Host a night.</h2><p>Tell Lux about your room, and he'll write back.</p></div>
+  <div id="hf-box">
+    <form class="hf" id="hf" novalidate>
+      <div><label for="hf-name">Your name</label><input id="hf-name" name="name" autocomplete="name" maxlength="120" required></div>
+      <div><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required></div>
+      <div><label for="hf-city">City</label><input id="hf-city" name="city" autocomplete="address-level2" maxlength="120" required></div>
+      <div><label for="hf-kind">Kind of event</label><select id="hf-kind" name="kind" required>
+        <option value="" disabled selected>Pick one</option>
+        <option>Ticketed night at a club, cafe or auditorium</option>
+        <option>Company offsite or team night</option>
+        <option>College fest</option>
+        <option>Private evening</option></select></div>
+      <div class="full"><label for="hf-dates">Rough dates <em>(optional)</em></label><input id="hf-dates" name="dates" maxlength="200" placeholder="Mid-April, a weekend, anytime"></div>
+      <div class="full"><label for="hf-note">A short note <em>(optional)</em></label><textarea id="hf-note" name="note" maxlength="3000" placeholder="The room, the crowd, how many people"></textarea></div>
+      <div class="trap" aria-hidden="true"><label for="hf-site">Leave this empty</label><input id="hf-site" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" id="hf-msg" role="alert"></p>
+      <button type="submit" id="hf-go">Send to Lux</button>
+    </form>
+  </div>
+</div></div>
+<footer><a class="world" href="https://npat.life"><img src="book3d.png" alt="Name, Place, Animal, Thing, in hardcover and on Kindle" width="520" height="474"><span><small>From the world of</small><b>Name, Place, Animal, Thing</b><em>npat.life</em></span></a></footer>
+<script>
+(function(){
+  var f=document.getElementById('hf'),box=document.getElementById('hf-box'),msg=document.getElementById('hf-msg'),go=document.getElementById('hf-go'),t0=Date.now();
+  var need={name:'your name',email:'an email Lux can reply to',city:'your city',kind:'the kind of event'};
+  function val(n){return (f.elements[n].value||'').trim();}
+  f.addEventListener('input',function(e){e.target.classList.remove('bad');});
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.textContent='';
+    var miss=[];
+    ['name','email','city','kind'].forEach(function(n){var el=f.elements[n],ok=!!val(n);if(n==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val(n));el.classList.toggle('bad',!ok);if(!ok)miss.push(n);});
+    if(miss.length){msg.textContent='Please add '+miss.map(function(n){return need[n];}).join(', ')+'.';f.elements[miss[0]].focus();return;}
+    go.disabled=true; go.textContent='Sending…';
+    var body={name:val('name'),email:val('email'),city:val('city'),kind:val('kind'),dates:val('dates'),note:val('note'),website:val('website'),t:Date.now()-t0};
+    fetch('https://roomwork-hosts.aluxtinas.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.ok)throw j;});})
+      .then(function(){
+        var first=body.name.split(' ')[0];
+        box.innerHTML='<div class="thanks" tabindex="-1"><div class="mark" aria-hidden="true">&#10003;</div><h3></h3><p>Lux has your note and will write back to you at <span></span> soon.</p></div>';
+        box.querySelector('h3').textContent='Thanks, '+first+'.';
+        box.querySelector('p span').textContent=body.email;
+        box.firstChild.focus();
+      })
+      .catch(function(j){
+        go.disabled=false; go.textContent='Send to Lux';
+        msg.textContent=(j&&j.error==='busy')?'That was a lot of sending at once. Please try again in a minute.':'That didn\u2019t go through. Please try again in a minute.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
