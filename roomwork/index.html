@@ -34,8 +34,8 @@ h2{font-size:clamp(32px,5vw,50px);margin-bottom:16px}
 /* Tight spotlight: one narrow beam onto the show badge, with a pool of light under it */
 .spot{position:relative;isolation:isolate;width:min(600px,100%);margin:6px auto 26px}
 .spot .lockup{position:relative;z-index:2;margin:0 auto}
-.spot::before{content:"";position:absolute;z-index:0;left:50%;top:-170px;bottom:14px;width:112%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,234,175,.04),rgba(255,230,165,.24) 92%);clip-path:polygon(45% 0,55% 0,97% 100%,3% 100%);filter:blur(9px);pointer-events:none}
-.spot::after{content:"";position:absolute;z-index:1;left:50%;bottom:-16px;width:104%;height:70px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,224,150,.34),rgba(255,214,140,.12) 60%,transparent);pointer-events:none}
+.spot::before{content:"";position:absolute;z-index:0;left:50%;top:-170px;bottom:-4px;width:112%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,234,175,.04),rgba(255,230,165,.24) 92%);clip-path:polygon(45% 0,55% 0,97% 100%,3% 100%);filter:blur(9px);pointer-events:none}
+.spot::after{content:"";position:absolute;z-index:1;left:50%;bottom:-30px;width:108%;height:64px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,224,150,.34),rgba(255,214,140,.12) 60%,transparent);pointer-events:none}
 .stage>*{position:relative;z-index:1}
 .stage>.wall{position:absolute;z-index:0}
 nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:22px 0}
