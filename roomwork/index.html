@@ -26,13 +26,7 @@ h2{font-size:clamp(32px,5vw,50px);margin-bottom:16px}
 .inl{text-decoration:underline;text-decoration-color:var(--n);text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* Brick wall: faint mortar lines, offset every other row */
-.brick{background-color:#16110c;background-image:
- linear-gradient(rgba(0,0,0,.35) 2px,transparent 2px),
- linear-gradient(90deg,rgba(0,0,0,.35) 2px,transparent 2px),
- linear-gradient(90deg,rgba(0,0,0,.35) 2px,transparent 2px),
- linear-gradient(180deg,rgba(120,60,30,.10),rgba(120,60,30,.03));
- background-size:84px 34px,84px 68px,84px 68px,100% 100%;
- background-position:0 0,0 0,42px 34px,0 0}
+.brick{background-color:#17110c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='68'%3E%3Cg stroke='%23000' stroke-opacity='.45' stroke-width='2' fill='none'%3E%3Cpath d='M0 1H84M0 35H84M1 1V35M43 35V68'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,rgba(130,62,30,.12),rgba(130,62,30,.04));background-size:84px 68px,100% 100%}
 
 /* Stage: nav, spotlight hero */
 .stage{position:relative;overflow:hidden;padding-bottom:70px}
@@ -46,7 +40,8 @@ nav img{height:30px;width:auto}
 @keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.25}}
 .hero{text-align:center;padding:18px 0 0}
 .from{display:inline-flex;align-items:center;gap:6px;margin:0 0 26px;padding:8px 16px;border:1px solid #4a3416;border-radius:999px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none;background:rgba(17,14,10,.6)}
-.from b{color:var(--ink)}.from span{color:var(--n)}.from:hover{border-color:var(--n)}
+.from{flex-wrap:wrap;justify-content:center;column-gap:6px;row-gap:0;border-radius:22px}.from>span,.from b{white-space:nowrap}.from b{color:var(--ink)}.from b span{color:var(--n)}
+@media(max-width:600px){.onair .d{display:none}}.from:hover{border-color:var(--n)}
 .marquee{position:relative;display:inline-block;padding:22px 26px 26px;border-radius:26px;background:rgba(17,12,8,.55);margin:0 auto 34px}
 .marquee::before{content:"";position:absolute;inset:0;border-radius:26px;padding:7px;background:radial-gradient(circle,#ffd98a 0 3px,transparent 4px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 4px rgba(255,200,110,.8));animation:bulbs 1.6s steps(2) infinite}
 @keyframes bulbs{50%{filter:drop-shadow(0 0 1px rgba(255,200,110,.3));opacity:.75}}
@@ -192,9 +187,9 @@ footer{display:flex;justify-content:center;padding:40px 22px 48px}
 <div class="stage brick">
   <div class="dust" aria-hidden="true"><i style="left:38%;top:12%"></i><i style="left:52%;top:4%;animation-delay:-2s"></i><i style="left:61%;top:18%;animation-delay:-4s"></i><i style="left:44%;top:30%;animation-delay:-6s"></i><i style="left:56%;top:26%;animation-delay:-1s"></i><i style="left:48%;top:8%;animation-delay:-7s"></i><i style="left:66%;top:6%;animation-delay:-3s"></i><i style="left:34%;top:22%;animation-delay:-5s"></i></div>
   <div class="wrap">
-    <nav><img src="roomwork.png" alt="Roomwork" width="470" height="100"><span class="onair"><i></i>Now booking · April / early May 2027</span></nav>
+    <nav><img src="roomwork.png" alt="Roomwork" width="470" height="100"><span class="onair"><i></i>Now booking<span class="d">&nbsp;· April / early May 2027</span></span></nav>
     <header class="hero">
-      <a class="from" href="https://npat.life">From the world of <b>Name, Place, Animal, Thing</b> <span aria-hidden="true">&rarr;</span></a>
+      <a class="from" href="https://npat.life"><span>From the world of</span> <b>Name, Place, Animal, Thing <span aria-hidden="true">&rarr;</span></b></a>
       <div><div class="marquee"><div class="tiles" role="img" aria-label="Name, Place, Animal, Thing"><img src="tile-name.png" alt="" width="210" height="220"><img src="tile-place.png" alt="" width="209" height="220"><img src="tile-animal.png" alt="" width="208" height="220"><img src="tile-thing.png" alt="" width="210" height="220"></div></div></div>
       <p class="eyebrow">Name, Place, Animal, Thing · A Roomwork show</p>
       <h1>A show the whole room writes.</h1>
