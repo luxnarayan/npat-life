@@ -14,7 +14,7 @@
 @font-face{font-family:Provokateur;src:url(provokateur-webfont.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--bg:#110e0a;--panel:#1d1812;--line:#30281f;--ink:#f6f1e7;--dim:#a99d8b;--soft:#dcd2c3;--n:#f5a623;--n2:#c98410;--p:#2e9b4e;--p2:#1f7538;--a:#7b5bd6;--a2:#5a3fb0;--t:#e63e34;--t2:#b02a21;--paper:#f3eee4;--pink:#3a2a14}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -40,7 +40,8 @@ h2{font-size:clamp(32px,5vw,50px);margin-bottom:16px}
 .stage>.wall{position:absolute;z-index:0}
 nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:22px 0}
 nav img{height:30px;width:auto}
-.onair{display:inline-flex;align-items:center;gap:9px;border:2px solid #4a1d17;background:#1e0e0b;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb4ad;white-space:nowrap}
+.onair{display:inline-flex;align-items:center;gap:9px;border:2px solid #4a1d17;background:#1e0e0b;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb4ad;white-space:nowrap;text-decoration:none;transition:border-color .2s,background .2s}
+.onair b{font-size:15px;line-height:1;color:var(--n);margin-left:2px}.onair:hover,.onair:focus-visible{border-color:var(--t);background:#2a120e}
 .onair i{width:9px;height:9px;border-radius:50%;background:var(--t);box-shadow:0 0 10px 2px rgba(230,62,52,.7);animation:flick 4s infinite}
 @keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.25}}
 .hero{text-align:center;padding:18px 0 0}
@@ -193,7 +194,7 @@ footer p{margin:0;font-size:14px;color:var(--dim)}footer a{color:var(--n);font-w
 .world small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--dim)}
 .world b{display:block;font-family:Provokateur,system-ui,sans-serif;font-weight:normal;font-size:22px}
 .world em{font-style:normal;color:var(--n);font-weight:700;font-size:15px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dust{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.dust{display:none}}
 
 /* Show lockup: one still image, the same one clubs get for posters */
 .lockup{display:block;width:100%;height:auto}
@@ -222,7 +223,7 @@ footer p{margin:0;font-size:14px;color:var(--dim)}footer a{color:var(--n);font-w
   <div class="wall" aria-hidden="true"></div>
   <div class="dust" aria-hidden="true"><i style="left:38%;top:12%"></i><i style="left:52%;top:4%;animation-delay:-2s"></i><i style="left:61%;top:18%;animation-delay:-4s"></i><i style="left:44%;top:30%;animation-delay:-6s"></i><i style="left:56%;top:26%;animation-delay:-1s"></i><i style="left:48%;top:8%;animation-delay:-7s"></i><i style="left:66%;top:6%;animation-delay:-3s"></i><i style="left:34%;top:22%;animation-delay:-5s"></i></div>
   <div class="wrap">
-    <nav><span class="onair"><i></i>Now booking<span class="d">&nbsp;· April / early May 2027</span></span></nav>
+    <nav><a class="onair" href="#host"><i></i>Now booking<span class="d">&nbsp;· April / early May 2027</span><b aria-hidden="true">&darr;</b></a></nav>
     <header class="hero">
       <div class="spot"><img class="lockup" src="show-badge.png" width="905" height="400" alt="Name, Place, Animal, Thing: A Roomwork show"></div>
       <h1>A show the whole room writes.</h1>
