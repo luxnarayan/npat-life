@@ -41,7 +41,7 @@ nav img{height:30px;width:auto}
 .hero{text-align:center;padding:18px 0 0}
 .from{display:inline-flex;align-items:center;gap:6px;margin:0 0 26px;padding:8px 16px;border:1px solid #4a3416;border-radius:999px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none;background:rgba(17,14,10,.6)}
 .from{flex-wrap:wrap;justify-content:center;column-gap:6px;row-gap:0;border-radius:22px}.from>span,.from b{white-space:nowrap}.from b{color:var(--ink)}.from b span{color:var(--n)}
-@media(max-width:600px){.onair .d{display:none}}.from:hover{border-color:var(--n)}
+@media(max-width:600px){.onair .d{display:none}.when{font-size:12px;letter-spacing:.04em;padding:7px 12px}}.from:hover{border-color:var(--n)}
 .marquee{position:relative;display:inline-block;padding:22px 26px 26px;border-radius:26px;background:rgba(17,12,8,.55);margin:0 auto 34px}
 .marquee::before{content:"";position:absolute;inset:0;border-radius:26px;padding:7px;background:radial-gradient(circle,#ffd98a 0 3px,transparent 4px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 4px rgba(255,200,110,.8));animation:bulbs 1.6s steps(2) infinite}
 @keyframes bulbs{50%{filter:drop-shadow(0 0 1px rgba(255,200,110,.3));opacity:.75}}
@@ -144,7 +144,7 @@ nav img{height:30px;width:auto}
 @media(max-width:760px){.cta .wrap{grid-template-columns:1fr}}
 .cta h2{margin:0}
 .cta .wrap>div:first-child p{margin:8px 0 0;font-weight:700;font-size:18px}
-.ticket{position:relative;background:#221303;color:var(--ink);border-radius:20px;filter:drop-shadow(0 8px 0 var(--n2))}
+.ticket{position:relative;background:#221303;color:var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--n2)}
 .stub{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 28px;font-family:Caveat,cursive;font-size:26px;font-weight:700;color:var(--n)}
 .stub small{font-family:Syne,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#c9a979}
 .perf{position:relative;height:2px;margin:0 22px;border-top:3px dashed rgba(245,166,35,.45)}
