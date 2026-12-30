@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Name, Place, Animal, Thing</title>
-<meta name="claude:search" content="Home page for the world of Name, Place, Animal, Thing: a childhood word game that became a book, a company, a story-finding method and a comedy show. It opens on a hand-filled game sheet, then a timeline of what the game became, cards for each project, and a newsletter sign-up. Like an author's hub or link-in-bio site.">
+<meta name="claude:search" content="Home page for the world of Name, Place, Animal, Thing: a childhood word game that became a book, a company, a story-finding method and a live show. It opens on a hand-filled game sheet, then a timeline of what the game became, cards for each project, and a newsletter sign-up. Like an author's hub or link-in-bio site.">
 <meta name="description" content="A childhood game that keeps becoming things: a book, StreamAlive, StoryMining and Roomwork, from Lux Narayan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://npat.life/">
@@ -68,7 +68,7 @@ button{font-family:inherit}
   <nav class="nav" aria-label="Main">
     <a href="#storymining">StoryMining</a>
     <a href="#book">The book</a>
-    <a href="#roomwork">Roomwork</a>
+    <a href="roomwork/">Roomwork</a>
     <a href="#streamalive">StreamAlive</a>
     <a class="sub" href="#join">Get the newsletter</a>
   </nav>
@@ -104,7 +104,7 @@ button{font-family:inherit}
   <div class="hero">
     <div>
       <h1>A childhood game <span>that keeps becoming things.</span></h1>
-      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper game kids have played for generations. <a class="lede-link" href="https://luxnarayan.com">Lux Narayan</a> turned it into a book, a company, a way to find your stories and a live show.</p>
+      <p class="lede"><strong>Name, Place, Animal, Thing</strong> is a pencil-and-paper game kids have played for generations. <a class="lede-link" href="https://luxnarayan.com">Lux Narayan</a> turned it into a book, a company, a way to find your stories and <a class="lede-link" href="roomwork/">a live show</a>.</p>
       <div class="ctas">
         <a class="btn main" href="#join">Get the free newsletter</a>
         <a class="btn ghost" href="https://storymining.life">Find your stories</a>
@@ -200,7 +200,7 @@ button{font-family:inherit}
       <li style="--c:var(--a)"><div class="yr">Feb 2021</div><h3>The book</h3><p>A modern fable about giving a better answer to <q>So, what do you do?</q> than a job title.</p></li>
       <li style="--c:var(--t)"><div class="yr">2021</div><h3>StreamAlive</h3><p>The book sent Lux to 56 livestreams to learn how to publish it. StreamAlive came from watching every one of them ignore the chat.</p></li>
       <li style="--c:var(--p)"><div class="yr">2026</div><h3>StoryMining</h3><p>The game as a map of your life: the places you lived, the names you answered to. A way to find the stories only you can tell.</p></li>
-      <li style="--c:var(--a)"><div class="yr">Now</div><h3>Roomwork</h3><p class="kind">Live show</p><p>Crowd work. The whole crowd. Part stand-up, part improv, part music, a little magic.</p></li>
+      <li style="--c:var(--a)"><div class="yr">Now</div><h3><a class="tl-link" href="roomwork/">Roomwork</a></h3><p class="kind">Live show</p><p>Crowd work, for the whole crowd. Part stand-up, part improv, part music, a little magic.</p></li>
     </ol>
   </div>
 </section>
@@ -237,6 +237,7 @@ a.card:hover .go span{transform:translateX(4px)}
 @keyframes rw-glow{0%{box-shadow:0 5px 0 var(--ba2),0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 5px 0 var(--ba2),0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 5px 0 var(--ba2),0 0 0 0 rgba(255,255,255,0)}}
 @keyframes rw-dot{50%{opacity:.35}}
 .lede-link{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.tl-link{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--c)}
 @media(max-width:520px){.wtile{width:52px;height:52px;border-radius:13px;right:16px;top:14px;bottom:auto}.wtile svg{width:34px;height:34px}.wt-sm{box-shadow:0 5px 0 var(--bp2)}.wt-rw{box-shadow:0 5px 0 var(--ba2)}}
 .sa-blk{position:absolute;right:22px;bottom:22px;width:104px;height:104px;border-radius:24px;background:#fff;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 8px 0 var(--bt2)}
 .sa-blk img{width:58px;height:auto}
@@ -267,7 +268,7 @@ a.card:hover .go span{transform:translateX(4px)}
         <span class="wtile wt-rw" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" focusable="false" fill="none" stroke="#2B2316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="8" width="16" height="28" rx="8" fill="#7B5BD6"/><path d="M16 30a16 16 0 0 0 32 0"/><path d="M32 46v10M24 56h16"/><path d="M8 14l5 3M6 26h6M56 14l-5 3M58 26h-6"/></svg></span>
         <span class="tag">Live show · Now playing small rooms</span>
         <h3><a class="rw-open" href="roomwork/">Roomwork</a></h3>
-        <p>Crowd work. The whole crowd. You supply the material, Lux supplies the questionable interpretations.</p>
+        <p>Crowd work, for the whole crowd. You supply the material, Lux supplies the questionable interpretations.</p>
         <span class="go" id="rw-dates">What&rsquo;s Roomwork? <span aria-hidden="true">&rarr;</span></span>
         <a class="rw-live" id="rw-live" href="https://luxnarayan.com/live/" target="_blank" rel="noopener" hidden><span class="rw-dot" aria-hidden="true"></span>Live now <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -361,6 +362,7 @@ a.card:hover .go span{transform:translateX(4px)}
       <a href="https://storymining.life">StoryMining</a>
       <a href="team.html">Play it with your team</a>
       <a href="https://storymining.life/teams.html">StoryMining for teams</a>
+      <a href="roomwork/">Roomwork</a>
       <a href="https://streamalive.com">StreamAlive</a>
       <a href="https://npat.substack.com">Newsletter</a>
       <a href="https://luxnarayan.com">Lux Narayan</a>
