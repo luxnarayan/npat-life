@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Name, Place, Animal, Thing</title>
+<meta name="claude:search" content="Booking page for Roomwork, a live show where the whole audience feeds the show from their phones. Name, Place, Animal, Thing has four segments: talking blues, magic, crowdsourced music and freestyle hip hop. Dark page with coloured section bands, a host form and a link to the npat.life world.">
 <meta name="description" content="Roomwork is a new comedy format where the whole audience feeds the show from their phones. Name, Place, Animal, Thing is now booking India and nearby for April 2027.">
 <link rel="icon" href="/npat-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap">
@@ -115,21 +116,46 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
 .world small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--dim)}
 .world b{display:block;font-size:18px;font-weight:900}
 .world em{font-style:normal;color:var(--n);font-weight:700;font-size:15px}
+
+/* Section bands: each section gets its own tint and label colour, so the page reads in clear blocks */
+.band{border-top:1px solid var(--bl,var(--line))}
+.band .label{color:var(--lc,var(--dim))}
+.tn{--lc:var(--n);--bl:rgba(245,166,35,.28);background:#241a0c}
+.tp{--lc:#4cc474;--bl:rgba(47,158,82,.3);background:#121c13}
+.ta{--lc:#9f86ec;--bl:rgba(123,91,214,.32);background:#1b1622}
+.tt{--lc:#ff6a61;--bl:rgba(229,60,51,.3);background:#22120f}
+.segs{border-top:1px solid var(--line)}
+.segs .label{color:var(--soft)}
+.ta .facts{border-top:0;border-color:rgba(123,91,214,.25)}
+.ta .facts div+div{border-color:rgba(123,91,214,.25)}
+.tn .scale>div{border-color:rgba(245,166,35,.22)}
+.tn .dots i{background:#4a3613}
+.tn .scale .you .dots i{background:#221303}
+.tp .moment{border-color:rgba(47,158,82,.28)}
+.ta .box{background:#241d2d}
+.tt .me{box-shadow:0 0 0 6px #22120f,0 0 0 7px #4a1d17}
+.seg p.spun{margin-top:8px;font-size:15px;color:var(--dim)}
+.seg p.spun .inl{color:var(--ink)}
+.from{display:inline-flex;align-items:center;gap:6px;margin:0 0 28px;padding:8px 16px;border:1px solid #3d2a10;border-radius:999px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none;background:rgba(245,166,35,.06)}
+.from b{color:var(--ink);font-weight:800}
+.from span{color:var(--n)}
+.from:hover{border-color:var(--n)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav><img src="roomwork.png" alt="Roomwork" width="470" height="100"><span class="pill"><i></i>Now booking · April 2027</span></nav>
   <header class="hero">
+    <a class="from" href="https://npat.life">From the world of <b>Name, Place, Animal, Thing</b> <span aria-hidden="true">&rarr;</span></a>
     <img class="tiles" src="tiles.png" alt="Name, Place, Animal, Thing" width="1200" height="345">
     <p class="eyebrow">Name, Place, Animal, Thing · A Roomwork show</p>
     <h1>A show the whole room writes.</h1>
-    <p class="tag">Crowd work. The whole crowd.</p>
+    <p class="tag">Crowd work, for the whole crowd.</p>
     <p class="lede">Roomwork is a new kind of live show. Everyone in the audience feeds the show from their phone, and Lux turns what they send into stories, songs, magic and rap, with a lot of laughs along the way.</p>
   </header>
 </div>
 
-<section class="what"><div class="wrap">
+<section class="what band tn"><div class="wrap">
   <p class="label">What Roomwork means</p>
   <h2>Everybody is in the act.</h2>
   <p class="big">Most shows have a stage and an audience. Roomwork hands the audience the material. What the seats send in shapes every segment, so each night belongs to the room it happens in.</p>
@@ -140,7 +166,7 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
   </div>
 </div></section>
 
-<section class="feel"><div class="wrap">
+<section class="feel band tp"><div class="wrap">
   <p class="label">What the room feels like</p>
   <h2>Strangers walk in. A cast walks out.</h2>
   <div class="moments">
@@ -157,12 +183,12 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
   <div class="grid">
     <div class="seg n"><img src="tile-name.png" alt="" width="183" height="220"><div><h3>Talking blues</h3><p>A story, half spoken and half sung, with the room's words in it.</p></div></div>
     <div class="seg p"><img src="tile-place.png" alt="" width="159" height="220"><div><h3>Magic</h3><p>The room makes a choice. Lux already knew.</p></div></div>
-    <div class="seg a"><img src="tile-animal.png" alt="" width="157" height="220"><div><h3>Crowdsourced music</h3><p>The audience becomes the band.</p></div></div>
+    <div class="seg a"><img src="tile-animal.png" alt="" width="157" height="220"><div><h3>Crowdsourced music</h3><p>The audience becomes the band.</p><p class="spun">It grew into an app of its own, <a class="inl" href="https://mouthband.com">MouthBand</a>.</p></div></div>
     <div class="seg t"><img src="tile-thing.png" alt="" width="188" height="220"><div><h3>Freestyle hip hop</h3><p>Everything the room said all night, rapped back on the spot.</p></div></div>
   </div>
 </div></section>
 
-<div class="wrap">
+<section class="band ta"><div class="wrap">
   <div class="facts">
     <div><b>45 min</b><span>one show, start to finish</span></div>
     <div><b>Clean</b><span>PG-13, for colleges and companies</span></div>
@@ -180,7 +206,7 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
       <li>A mic and a sound system</li>
       <li>Steady Wi-Fi</li></ul></div>
   </section>
-</div>
+</div></section>
 
 <section class="book"><div class="wrap">
   <span class="when">Now booking · India and nearby · April 2027</span>
@@ -189,7 +215,7 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
   <p>A video of the full show is on the way.</p>
 </div></section>
 
-<div class="wrap">
+<section class="band tt"><div class="wrap">
   <section class="bio">
     <div><img class="me" src="lux.jpg" alt="Lux Narayan" width="600" height="600"></div>
     <div>
@@ -199,7 +225,7 @@ footer{display:flex;justify-content:center;padding:40px 24px 48px}
       <ul><li><a href="https://www.ted.com/talks/lux_narayan_what_i_learned_from_2_000_obituaries">TED talk, 2M+ views</a></li><li><a href="https://www.npr.org/2018/09/07/645360945/lux-narayan-what-do-obituaries-teach-us-about-lives-well-lived">NPR's TED Radio Hour</a></li><li><a href="https://www.youtube.com/watch?v=nMrwt_ZaDq4">Comedy Cellar, New York</a></li><li><a href="https://luxnarayan.com">Website</a></li></ul>
     </div>
   </section>
-</div>
+</div></section>
 
 <div class="cta" id="host"><div class="wrap">
   <div><h2>Host a night.</h2><p>Tell Lux about your room, and he'll write back.</p></div>
