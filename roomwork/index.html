@@ -58,6 +58,17 @@ nav img{height:30px;width:auto}
 @keyframes wob{25%{transform:rotate(-10deg) scale(1.06)}60%{transform:rotate(8deg) scale(1.06)}100%{transform:rotate(0)}}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--dim);margin:0 0 14px}
 .hero h1{font-size:clamp(44px,7.6vw,84px);max-width:12ch;margin:0 auto;text-shadow:0 4px 30px rgba(255,210,130,.18)}
+.how{background:#15110c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how .wrap{padding-top:34px;padding-bottom:36px}
+.eyebrow-s{margin:0 0 16px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--n)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 14px;border-radius:18px;background:#1d1812}
+.steps i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--n);color:#ffc867;transform:rotate(-4deg)}
+.steps li:nth-child(2) i{transform:rotate(3deg)}
+.steps svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps b{display:block;font-family:Provokateur,system-ui,sans-serif;font-weight:normal;font-size:24px;line-height:1.1}
+.steps p{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.4}
+@media(max-width:640px){.how .wrap{padding-top:26px;padding-bottom:28px}.steps{grid-template-columns:1fr;gap:8px}.steps li{flex-direction:row;text-align:left;gap:14px;padding:12px 14px}.steps i{flex:none;width:46px;height:46px}.steps svg{width:24px;height:24px}.steps b{font-size:21px}.steps p{font-size:14px;margin-top:2px}}
 .what{font-size:clamp(21px,3.4vw,30px);font-weight:800;line-height:1.25;color:var(--ink);max-width:24ch;margin:18px auto 0}
 .tag{font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--n);margin:18px 0 0}
 .lede{font-size:clamp(18px,2.2vw,20px);color:var(--soft);max-width:620px;margin:18px auto 0}
@@ -234,6 +245,15 @@ footer p{margin:0;font-size:14px;color:var(--dim)}footer a{color:var(--n);font-w
     </header>
   </div>
 </div>
+
+<section class="how" aria-label="How it works"><div class="wrap">
+  <p class="eyebrow-s">How it works</p>
+  <ol class="steps">
+    <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.6v2.6M20.5 14v.1M14 20.5h2.6M18.8 17.2v3.3h1.7M6.7 6.7h.1M17.2 6.7h.1M6.7 17.2h.1"/></svg></i><div><b>1. Scan</b><p>Everyone scans a QR code. Nothing to download.</p></div></li>
+    <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.8" width="10.5" height="18.4" rx="2.2"/><path d="M9.8 18h2.9"/><path d="M14.2 7.2h5.6a1.6 1.6 0 0 1 1.6 1.6v3.1a1.6 1.6 0 0 1-1.6 1.6h-2.6l-2.3 2v-2"/><path d="M16.3 10.3h2.6"/></svg></i><div><b>2. Play</b><p>The room answers on their phones, all night.</p></div></li>
+    <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5l7 0-1.6 4.2h-3.8z"/><path d="M10.1 7.7L4 19.5h16L13.9 7.7"/><path d="M8.6 15.4h6.8" opacity=".7"/><path d="M12 19.5v1.6"/></svg></i><div><b>3. Watch</b><p>Lux turns those answers into the show, live.</p></div></li>
+  </ol>
+</div></section>
 
 <section class="band tn"><div class="wrap">
   <p class="label">What Roomwork means</p>
